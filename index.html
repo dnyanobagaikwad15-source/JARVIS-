@@ -1,0 +1,59 @@
+"""
+J.A.R.V.I.S - Just A Rather Very Intelligent System
+Created for GitHub - Iron Man Style Voice Assistant
+Author: Your Name
+"""
+
+import pyttsx3
+import speech_recognition as sr
+import datetime
+import wikipedia
+import webbrowser
+import os
+import pywhatkit
+import random
+import requests
+import json
+import sys
+
+# ================= CONFIG =================
+ASSISTANT_NAME = "JARVIS"
+USER_NAME = "Sir"
+WAKE_WORD = "jarvis"
+
+# ================= VOICE ENGINE =================
+engine = pyttsx3.init('sapi5')
+voices = engine.getProperty('voices')
+try:
+    engine.setProperty('voice', voices[0].id) # 0 = Male, 1 = Female
+except:
+    pass
+engine.setProperty('rate', 175)
+engine.setProperty('volume', 1.0)
+
+def speak(text):
+    print(f"\n[{ASSISTANT_NAME}]: {text}")
+    engine.say(text)
+    engine.runAndWait()
+
+def print_banner():
+    banner = """
+
+    |   J.A.R.V.I.S  - IRON MAN EDITION      |
+    |   Just A Rather Very Intelligent System|
+    |   Status: ONLINE | All Systems Ready  |
+
+    """
+    print(banner)
+
+# ================= LISTEN =================
+def listen():
+    r = sr.Recognizer()
+    with sr.Microphone() as source:
+        print("\nListening... (Bola...)")
+        r.pause_threshold = 1
+        r.energy_threshold = 300
+        audio = r.listen(source, timeout=5, phrase_time_limit=8)
+    try:
+        query = r.recognize_google(audio, language='en-in')
+        print(f
